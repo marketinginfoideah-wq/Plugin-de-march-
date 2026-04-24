@@ -127,6 +127,11 @@ class MBE_Settings_Page {
                 'description' => __( 'Mise en page type application/SaaS complète.', 'market-behavior-engine' ),
                 'premium'     => true,
             ),
+            'wizard-step' => array(
+                'label'       => __( 'Wizard Step-by-Step (Premium)', 'market-behavior-engine' ),
+                'description' => __( 'Processus guidé en 3 étapes (Personnes -> Choix -> Total).', 'market-behavior-engine' ),
+                'premium'     => true,
+            ),
         );
     }
 

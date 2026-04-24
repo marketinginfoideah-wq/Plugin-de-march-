@@ -14,6 +14,7 @@
             this.initTieredAndVariantsStrategy();
             this.initMarketUI();
             this.initMealUI();
+            this.initWizard();
             this.hookAddToCart();
         },
 
@@ -439,6 +440,55 @@
             $('form.cart .mbe-market-ui, form.cart .mbe-meal-ui').first().before($err);
             $err[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(function () { $err.fadeOut(300, function () { $(this).remove(); }); }, 5000);
+        },
+
+        /* ================================================================
+           LOGIQUE WIZARD (STEP-BY-STEP)
+        ================================================================ */
+        initWizard: function() {
+            var self = this;
+            
+            $('.mbe-template-wizard-step').each(function() {
+                var $ui = $(this);
+                
+                // Cacher toutes les étapes sauf la 1
+                $ui.find('.mbe-step-block').hide();
+                $ui.find('.mbe-step-block[data-step="1"]').show();
+                
+                // Gérer le clic "Suivant"
+                $ui.on('click', '.mbe-wizard-next', function(e) {
+                    e.preventDefault();
+                    var $current = $(this).closest('.mbe-step-block');
+                    var step = parseInt($current.data('step'));
+                    
+                    $current.fadeOut(250, function() {
+                        var $next = $ui.find('.mbe-step-block[data-step="' + (step + 1) + '"]');
+                        $next.fadeIn(250);
+                        
+                        // Update progress bar
+                        var progress = ((step + 1) / 3) * 100;
+                        $ui.find('.mbe-progress-bar').css('width', progress + '%');
+                        $ui.find('.mbe-step-indicator').text('Étape ' + (step + 1) + '/3');
+                    });
+                });
+                
+                // Gérer le clic "Précédent"
+                $ui.on('click', '.mbe-wizard-prev', function(e) {
+                    e.preventDefault();
+                    var $current = $(this).closest('.mbe-step-block');
+                    var step = parseInt($current.data('step'));
+                    
+                    $current.fadeOut(250, function() {
+                        var $prev = $ui.find('.mbe-step-block[data-step="' + (step - 1) + '"]');
+                        $prev.fadeIn(250);
+                        
+                        // Update progress bar
+                        var progress = ((step - 1) / 3) * 100;
+                        $ui.find('.mbe-progress-bar').css('width', progress + '%');
+                        $ui.find('.mbe-step-indicator').text('Étape ' + (step - 1) + '/3');
+                    });
+                });
+            });
         }
     };
 

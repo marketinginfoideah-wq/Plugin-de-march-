@@ -243,8 +243,15 @@ class MBE_Public {
         <div class="mbe-meal-ui mbe-template-<?php echo esc_attr( $template ); ?>" data-product-id="<?php echo esc_attr( $product_id ); ?>"
              data-max-persons="<?php echo esc_attr( $max_persons ); ?>">
 
-            <!-- SÉLECTEUR NOMBRE DE PERSONNES -->
-            <div class="mbe-meal-persons">
+            <?php if ( 'wizard-step' === $template ) : ?>
+                <div class="mbe-wizard-progress">
+                    <div class="mbe-progress-bar" style="width: 33.33%"></div>
+                    <span class="mbe-step-indicator"><?php esc_html_e( 'Étape 1/3', 'market-behavior-engine' ); ?></span>
+                </div>
+            <?php endif; ?>
+
+            <!-- SÉLECTEUR NOMBRE DE PERSONNES (STEP 1) -->
+            <div class="mbe-meal-persons mbe-step-block" data-step="1">
                 <div class="mbe-meal-persons__header">
                     <span class="mbe-icon">👥</span>
                     <h3><?php echo esc_html( $options['label_persons'] ?? __( 'Nombre de personnes', 'market-behavior-engine' ) ); ?></h3>
@@ -258,10 +265,16 @@ class MBE_Public {
                     <button type="button" class="mbe-stepper-btn mbe-persons-plus" aria-label="Plus">+</button>
                 </div>
                 <input type="hidden" name="mbe_persons" id="mbe_persons" value="<?php echo esc_attr( $default_persons ); ?>" />
+                
+                <?php if ( 'wizard-step' === $template ) : ?>
+                    <div class="mbe-wizard-actions">
+                        <button type="button" class="mbe-wizard-next button alt"><?php esc_html_e( 'Choisir les ingrédients', 'market-behavior-engine' ); ?> →</button>
+                    </div>
+                <?php endif; ?>
             </div>
 
-            <!-- LISTE DES INGRÉDIENTS -->
-            <div class="mbe-ingredients-section">
+            <!-- LISTE DES INGRÉDIENTS (STEP 2) -->
+            <div class="mbe-ingredients-section mbe-step-block" data-step="2">
                 <div class="mbe-ingredients-header">
                     <span class="mbe-icon">🧺</span>
                     <h3><?php echo esc_html( $options['label_ingredients'] ?? __( 'Ingrédients', 'market-behavior-engine' ) ); ?></h3>
@@ -359,10 +372,17 @@ class MBE_Public {
                         </div>
                     <?php endforeach; ?>
                 </div>
+
+                <?php if ( 'wizard-step' === $template ) : ?>
+                    <div class="mbe-wizard-actions">
+                        <button type="button" class="mbe-wizard-prev button"><?php esc_html_e( '← Précédent', 'market-behavior-engine' ); ?></button>
+                        <button type="button" class="mbe-wizard-next button alt"><?php esc_html_e( 'Voir le total', 'market-behavior-engine' ); ?> →</button>
+                    </div>
+                <?php endif; ?>
             </div>
 
-            <!-- TOTAL EN TEMPS RÉEL -->
-            <div class="mbe-meal-total">
+            <!-- TOTAL EN TEMPS RÉEL (STEP 3) -->
+            <div class="mbe-meal-total mbe-step-block" data-step="3">
                 <div class="mbe-meal-total__label">
                     <span class="mbe-icon">💰</span>
                     <?php echo esc_html( $options['label_total'] ?? __( 'Total estimé', 'market-behavior-engine' ) ); ?>
@@ -371,6 +391,12 @@ class MBE_Public {
                     <span id="mbe_meal_total"><?php echo esc_html( number_format( $initial_total, 0, ',', ' ' ) ); ?></span>
                     <span class="mbe-total-currency"><?php echo esc_html( $currency ); ?></span>
                 </div>
+
+                <?php if ( 'wizard-step' === $template ) : ?>
+                    <div class="mbe-wizard-actions">
+                        <button type="button" class="mbe-wizard-prev button"><?php esc_html_e( '← Modifier mes choix', 'market-behavior-engine' ); ?></button>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
         <?php
