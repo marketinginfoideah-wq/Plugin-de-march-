@@ -1,0 +1,17 @@
+# WordPress / General
+.DS_Store
+Thumbs.db
+*.log
+error_log
+wp-config.php
+
+# Git
+.git/
+
+# IDEs
+.vscode/
+.idea/
+
+# Plugin specific
+/vendor/
+/node_modules/
