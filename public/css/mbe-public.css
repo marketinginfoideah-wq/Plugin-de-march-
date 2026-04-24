@@ -1,0 +1,663 @@
+/**
+ * Market Behavior Engine – Public Styles
+ * Version: 1.0.1 - Sleek UI Redesign
+ */
+
+/* ================================
+   VARIABLES GLOBALES (overridées via PHP)
+================================ */
+:root {
+    --mbe-primary: #000000;
+    --mbe-primary-dark: #333333;
+    --mbe-primary-light: #f5f5f5;
+    --mbe-secondary: #4b5563;
+    --mbe-accent: #10b981;
+    --mbe-accent-light: #d1fae5;
+    --mbe-danger: #ef4444;
+    --mbe-danger-light: #fee2e2;
+    --mbe-white: #ffffff;
+    --mbe-panel-bg: var(--mbe-white);
+    --mbe-text-color: #374151;
+    --mbe-title-color: #111827;
+    --mbe-btn-text: #ffffff;
+    --mbe-gray-50: #f9fafb;
+    --mbe-gray-100: #f3f4f6;
+    --mbe-gray-200: #e5e7eb;
+    --mbe-gray-400: #9ca3af;
+    --mbe-font: 'Inter', sans-serif;
+    --mbe-radius: 6px; /* Sleeker geometry */
+    --mbe-transition: all .15s ease-in-out;
+}
+
+/* ================================
+   RÉINITIALISATION DE BASE
+================================ */
+.mbe-market-ui *,
+.mbe-meal-ui * {
+    box-sizing: border-box;
+    font-family: var(--mbe-font);
+}
+
+.mbe-icon { font-size: 1.2em; line-height: 1; }
+
+/* ================================
+   PRODUIT MARCHÉ
+================================ */
+.mbe-market-ui {
+    margin-bottom: 20px;
+}
+
+.mbe-market-card {
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    padding: 16px;
+    position: relative;
+}
+
+.mbe-market-card__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.mbe-market-card__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mbe-title-color);
+    margin: 0;
+    flex: 1;
+}
+
+/* TABS STRATEGIES */
+.mbe-strategy-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mbe-gray-200);
+}
+
+.mbe-tab-btn {
+    background: transparent;
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+    cursor: pointer;
+    transition: var(--mbe-transition);
+}
+
+.mbe-tab-btn.mbe-tab-active,
+.mbe-tab-btn:hover {
+    background: var(--mbe-primary);
+    color: var(--mbe-btn-text);
+    border-color: var(--mbe-primary);
+}
+
+/* INPUT SAISIE LIBRE */
+.mbe-price-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mbe-price-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mbe-input-container {
+    position: relative;
+    flex: 1;
+}
+
+.mbe-price-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 40px 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    outline: none;
+    transition: var(--mbe-transition);
+}
+
+.mbe-price-input:focus {
+    border-color: var(--mbe-primary);
+    box-shadow: 0 0 0 2px var(--mbe-gray-100);
+}
+
+.mbe-currency-badge {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mbe-gray-400);
+}
+
+.mbe-step-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    font-size: 18px;
+    color: var(--mbe-text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--mbe-transition);
+}
+
+.mbe-step-btn:hover {
+    background: var(--mbe-gray-50);
+}
+
+/* PORTIONS PREDEFINIES */
+.mbe-presets-grid, .mbe-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mbe-preset-btn {
+    flex: 1;
+    min-width: 60px;
+    height: 36px;
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+    cursor: pointer;
+    transition: var(--mbe-transition);
+}
+
+.mbe-preset-btn:hover,
+.mbe-preset-btn.mbe-active {
+    background: var(--mbe-primary);
+    border-color: var(--mbe-primary);
+    color: var(--mbe-btn-text);
+}
+
+/* ================================
+   SÉLECTEUR D'UNITÉ (LINEAR)
+================================ */
+.mbe-unit-selector__controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mbe-unit-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--mbe-text-color);
+    cursor: pointer;
+    transition: var(--mbe-transition);
+}
+.mbe-unit-btn:hover {
+    background: var(--mbe-gray-50);
+}
+
+.mbe-unit-qty-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    padding: 0 8px;
+    height: 32px;
+}
+
+.mbe-linear-input, .mbe-unit-qty-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--mbe-text-color);
+    padding: 0;
+    outline: none;
+    appearance: textfield;
+}
+
+.mbe-unit-type-badge {
+    font-size: 12px;
+    color: var(--mbe-gray-400);
+}
+
+/* ================================
+   TIERED & VARIANTS
+================================ */
+.mbe-tiers-grid, .mbe-variants-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mbe-tier-label, .mbe-variant-label {
+    cursor: pointer;
+    flex: 1;
+    min-width: 100px;
+}
+
+.mbe-tier-label input, .mbe-variant-label input {
+    display: none;
+}
+
+.mbe-tier-label input:checked + .mbe-tier-box, 
+.mbe-variant-label input:checked + .mbe-variant-box {
+    border-color: var(--mbe-primary);
+    background: var(--mbe-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.mbe-tier-box, .mbe-variant-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid var(--mbe-gray-200); /* Thicker border */
+    border-radius: var(--mbe-radius);
+    padding: 12px;
+    transition: var(--mbe-transition);
+    background: var(--mbe-panel-bg);
+    min-height: 60px;
+    justify-content: center;
+}
+
+.mbe-tier-box:hover, .mbe-variant-box:hover {
+    border-color: var(--mbe-gray-400);
+}
+
+.mbe-tier-qty, .mbe-variant-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+    margin-bottom: 4px;
+}
+
+.mbe-tier-price, .mbe-variant-price {
+    font-size: 11px;
+    color: var(--mbe-gray-400);
+}
+
+.mbe-tier-label input:checked + .mbe-tier-box .mbe-tier-qty,
+.mbe-tier-label input:checked + .mbe-tier-box .mbe-tier-price,
+.mbe-variant-label input:checked + .mbe-variant-box .mbe-variant-name,
+.mbe-variant-label input:checked + .mbe-variant-box .mbe-variant-price {
+    color: var(--mbe-btn-text);
+}
+
+
+/* ================================
+   PRODUIT REPAS
+================================ */
+.mbe-meal-ui {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.mbe-meal-persons, .mbe-ingredients-section {
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    padding: 16px;
+}
+
+.mbe-meal-persons__header h3, .mbe-ingredients-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mbe-title-color);
+    margin: 0;
+}
+
+/* STEPPER */
+.mbe-persons-stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.mbe-stepper-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--mbe-panel-bg);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    font-size: 18px;
+    color: var(--mbe-text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mbe-stepper-btn:hover { background: var(--mbe-gray-50); }
+
+.mbe-persons-display {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+}
+.mbe-persons-label {
+    font-size: 10px;
+    color: var(--mbe-gray-400);
+}
+
+/* INGREDIENTS */
+.mbe-ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mbe-ingredient-item {
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    background: var(--mbe-panel-bg);
+}
+
+.mbe-ingredient-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    gap: 10px;
+}
+
+.mbe-ingredient-label-part {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.mbe-checkbox-custom {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--mbe-gray-400);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mbe-ingredient-checkbox:checked + .mbe-checkbox-custom {
+    background: var(--mbe-primary);
+    border-color: var(--mbe-primary);
+}
+.mbe-ingredient-checkbox:checked + .mbe-checkbox-custom::after {
+    content: '✓';
+    font-size: 10px;
+    color: var(--mbe-btn-text);
+}
+
+.mbe-ingredient-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mbe-text-color);
+}
+
+.mbe-required-badge {
+    background: var(--mbe-gray-100);
+    color: var(--mbe-gray-600);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: var(--mbe-radius);
+    text-transform: uppercase;
+}
+
+.mbe-ingredient-price-col {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mbe-ing-strategy-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--mbe-gray-200);
+    padding-bottom: 4px;
+}
+
+.mbe-ing-tab-btn {
+    background: none;
+    border: none;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mbe-gray-500);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--mbe-transition);
+}
+
+.mbe-ing-tab-btn:hover {
+    background: var(--mbe-gray-100);
+    color: var(--mbe-primary);
+}
+
+.mbe-ing-tab-btn.mbe-tab-active {
+    background: var(--mbe-primary);
+    color: var(--mbe-btn-text);
+}
+
+.mbe-qty-stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    height: 28px;
+    padding: 0 4px;
+}
+
+.mbe-ing-btn {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--mbe-text-color);
+    padding: 0 6px;
+}
+
+.mbe-ing-qty-input {
+    width: 24px;
+    text-align: center;
+    border: none;
+    font-size: 12px;
+    color: var(--mbe-text-color);
+}
+
+.mbe-ing-line-price-display {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+}
+.mbe-ing-currency {
+    font-size: 10px;
+    color: var(--mbe-gray-400);
+}
+
+/* REPAS TOTAL */
+.mbe-meal-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--mbe-gray-50);
+    border: 1px solid var(--mbe-gray-200);
+    border-radius: var(--mbe-radius);
+    padding: 16px;
+}
+
+.mbe-meal-total__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mbe-text-color);
+}
+
+#mbe_meal_total {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--mbe-text-color);
+}
+.mbe-total-currency {
+    font-size: 12px;
+    color: var(--mbe-gray-400);
+}
+
+/* ================================
+   ANIMATIONS & VALIDATION
+================================ */
+@keyframes mbeFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.mbe-price-validation {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--mbe-danger);
+}
+
+/* NOTICES */
+.mbe-notice {
+    font-size: 12px;
+    color: var(--mbe-gray-600);
+}
+
+/* ================================================================
+   TEMPLATES & DESIGNS (NOUVEAUTÉ V1.1.7)
+================================================================ */
+
+/* TEMPLATE 2 : MODERN GLASS */
+.mbe-template-modern-glass .mbe-market-card,
+.mbe-template-modern-glass .mbe-meal-persons,
+.mbe-template-modern-glass .mbe-ingredients-section,
+.mbe-template-modern-glass .mbe-meal-total {
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    border-radius: 24px;
+}
+
+.mbe-template-modern-glass .mbe-variant-box,
+.mbe-template-modern-glass .mbe-tier-label {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* TEMPLATE 3 : MINIMALIST */
+.mbe-template-minimalist .mbe-market-card,
+.mbe-template-minimalist .mbe-meal-persons,
+.mbe-template-minimalist .mbe-ingredients-section,
+.mbe-template-minimalist .mbe-meal-total {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 20px 0;
+}
+
+.mbe-template-minimalist .mbe-ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mbe-template-minimalist .mbe-ingredient-item {
+    border-bottom: 1px solid var(--mbe-gray-100);
+    padding-bottom: 20px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* TEMPLATE 4 : PREMIUM DARK (GOLD ACCENTS) */
+.mbe-template-premium-dark {
+    --mbe-primary: #d97706;
+    --mbe-gray-50: #111827;
+    --mbe-gray-100: #1f2937;
+    --mbe-gray-200: #374151;
+    --mbe-gray-700: #f3f4f6;
+}
+
+.mbe-template-premium-dark .mbe-market-card,
+.mbe-template-premium-dark .mbe-meal-persons,
+.mbe-template-premium-dark .mbe-ingredients-section,
+.mbe-template-premium-dark .mbe-meal-total {
+    background: #1f2937 !important;
+    border: 1px solid #374151 !important;
+    color: #f3f4f6;
+}
+
+.mbe-template-premium-dark h2, 
+.mbe-template-premium-dark h3,
+.mbe-template-premium-dark label,
+.mbe-template-premium-dark .mbe-meal-total__label,
+.mbe-template-premium-dark #mbe_meal_total {
+    color: #ffffff !important;
+}
+
+.mbe-template-premium-dark .mbe-variant-box,
+.mbe-template-premium-dark .mbe-tier-label {
+    background: #111827;
+    border-color: #374151;
+    color: #f3f4f6;
+}
+
+/* TEMPLATE 5 : NEUMORPHISM */
+.mbe-template-neumorphic {
+    --mbe-gray-50: #e0e5ec;
+}
+
+.mbe-template-neumorphic .mbe-market-card,
+.mbe-template-neumorphic .mbe-meal-persons,
+.mbe-template-neumorphic .mbe-ingredients-section,
+.mbe-template-neumorphic .mbe-meal-total {
+    background: #e0e5ec !important;
+    border: none !important;
+    box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5) !important;
+    border-radius: 20px;
+}
+
+.mbe-template-neumorphic .mbe-variant-box,
+.mbe-template-neumorphic .mbe-tier-label,
+.mbe-template-neumorphic .mbe-ingredient-item {
+    background: #e0e5ec !important;
+    border: none !important;
+    box-shadow: 4px 4px 8px rgb(163,177,198,0.6), -4px -4px 8px rgba(255,255,255, 0.5) !important;
+}
+
+.mbe-template-neumorphic .mbe-variant-label input:checked + .mbe-variant-box {
+    box-shadow: inset 4px 4px 8px rgb(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255, 0.5) !important;
+    color: var(--mbe-primary);
+}

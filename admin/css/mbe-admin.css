@@ -1,0 +1,1423 @@
+/**
+ * Market Behavior Engine – Admin Styles
+ * Version: 2.1.0
+ * Created by Donad
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ================================
+   VARIABLES
+================================ */
+:root {
+    --mbe-primary:        #f59e0b;
+    --mbe-primary-dark:   #d97706;
+    --mbe-primary-light:  #fef3c7;
+    --mbe-accent:         #10b981;
+    --mbe-danger:         #ef4444;
+    --mbe-dark:           #1f2937;
+    --mbe-dark-2:         #374151;
+    --mbe-gray:           #6b7280;
+    --mbe-gray-light:     #9ca3af;
+    --mbe-light:          #f9fafb;
+    --mbe-border:         #e5e7eb;
+    --mbe-radius:         10px;
+    --mbe-radius-sm:      6px;
+    --mbe-radius-lg:      14px;
+    --mbe-shadow:         0 2px 10px rgba(0,0,0,.07);
+    --mbe-shadow-md:      0 4px 18px rgba(0,0,0,.11);
+    --mbe-font:           'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ================================
+   RESET BOX-SIZING
+================================ */
+#woocommerce-product-data .mbe-panel *,
+.mbe-settings-wrap * {
+    box-sizing: border-box;
+}
+
+/* ================================
+   PANEL ONGLET PRODUIT
+================================ */
+#woocommerce-product-data .mbe-panel {
+    font-family: var(--mbe-font);
+    background: #f5f6fa;
+    padding: 0 !important;
+}
+
+/* ---- En-tête du panel ---- */
+.mbe-panel-header {
+    background: linear-gradient(135deg, #1a2332 0%, #2d3f56 100%);
+    color: #fff;
+    padding: 20px 24px;
+    margin: 0;
+    border-bottom: 3px solid var(--mbe-primary);
+}
+
+.mbe-panel-header h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff !important;
+}
+
+.mbe-panel-header .description {
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ---- Corps du panel ---- */
+.mbe-panel-body {
+    padding: 16px 20px 20px;
+}
+
+/* ================================
+   TYPE DE PRODUIT (SELECT)
+================================ */
+.mbe-behavior-group {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+
+/* On neutralise totalement le form-field WC ici */
+.mbe-behavior-group .form-field,
+.mbe-behavior-group p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    clear: none !important;
+}
+
+.mbe-behavior-group .form-field label,
+.mbe-behavior-group p.form-field label {
+    float: none !important;
+    width: auto !important;
+    min-width: 130px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--mbe-dark) !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.mbe-behavior-group .form-field select,
+.mbe-behavior-group p.form-field select {
+    max-width: 320px;
+    height: auto !important;
+    padding: 7px 10px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    font-family: var(--mbe-font) !important;
+    color: var(--mbe-dark) !important;
+    background-color: #fff !important;
+}
+
+/* ================================
+   SECTIONS (MARKET / REPAS)
+================================ */
+.mbe-section {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.mbe-section-title {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: var(--mbe-dark) !important;
+    background: var(--mbe-light);
+    border-bottom: 1px solid var(--mbe-border);
+    border-left: 4px solid var(--mbe-primary);
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    letter-spacing: 0;
+    display: block;
+}
+
+/* ================================
+   STRATÉGIES TOGGLES
+   (les checkboxes Multiplication, Paliers, Variantes…)
+================================ */
+
+/* Neutralise options_group WC dans la zone stratégies */
+.mbe-strategies-toggles.options_group {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Chaque ligne checkbox = 1 ligne propre bien espacée */
+.mbe-strategies-toggles .form-field,
+.mbe-strategies-toggles p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;        /* checkbox à GAUCHE, label à droite */
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    min-height: 44px !important;           /* hauteur minimale garantie */
+    border-bottom: 1px solid #e8eaed !important;
+    float: none !important;
+    clear: none !important;
+    background: #fff;
+    transition: background .1s;
+    box-sizing: border-box !important;
+}
+
+.mbe-strategies-toggles .form-field:last-child,
+.mbe-strategies-toggles p.form-field:last-child {
+    border-bottom: none !important;
+}
+
+.mbe-strategies-toggles .form-field:hover,
+.mbe-strategies-toggles p.form-field:hover {
+    background: #f8f9fb;
+}
+
+/* Checkbox : TOUJOURS à gauche, taille confortable */
+.mbe-strategies-toggles .form-field input[type="checkbox"],
+.mbe-strategies-toggles p.form-field input[type="checkbox"] {
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    accent-color: var(--mbe-primary);
+    cursor: pointer;
+    float: none !important;
+    order: 0 !important;                   /* en premier visuellement */
+}
+
+/* Label texte : prend le reste de la largeur, ne déborde pas */
+.mbe-strategies-toggles .form-field label,
+.mbe-strategies-toggles p.form-field label {
+    float: none !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--mbe-dark-2) !important;
+    cursor: pointer;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+    order: 1 !important;                   /* en deuxième visuellement */
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+/* ================================
+   BLOCS PARAMÈTRES STRATÉGIE
+   (les champs qui s'affichent quand on coche)
+================================ */
+.mbe-strategies-params {
+    padding: 0 16px 12px;
+    background: var(--mbe-light);
+    border-top: 1px solid var(--mbe-border);
+}
+
+.mbe-strategy-param-block {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-sm);
+    padding: 0;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.mbe-strategy-param-block > h4 {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: var(--mbe-gray) !important;
+    background: var(--mbe-light) !important;
+    border-bottom: 1px solid var(--mbe-border) !important;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+}
+
+/* ================================
+   WRAPPER .mbe-strat-fields
+   (contient les p.form-field dans les options de stratégie)
+================================ */
+.mbe-strat-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* form-field dans .mbe-strat-fields */
+.mbe-strat-fields .form-field,
+.mbe-strat-fields p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #f0f1f3 !important;
+    float: none !important;
+    clear: none !important;
+    background: #fff;
+}
+
+.mbe-strat-fields .form-field:last-child,
+.mbe-strat-fields p.form-field:last-child {
+    border-bottom: none !important;
+}
+
+/* Label dans .mbe-strat-fields */
+.mbe-strat-fields .form-field label,
+.mbe-strat-fields p.form-field label {
+    float: none !important;
+    width: auto !important;
+    min-width: 150px !important;
+    max-width: 200px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: var(--mbe-dark-2) !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+}
+
+/* Inputs dans .mbe-strat-fields */
+.mbe-strat-fields .form-field input[type="number"],
+.mbe-strat-fields .form-field input[type="text"],
+.mbe-strat-fields .form-field select,
+.mbe-strat-fields p.form-field input[type="number"],
+.mbe-strat-fields p.form-field input[type="text"],
+.mbe-strat-fields p.form-field select {
+    height: auto !important;
+    padding: 7px 10px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    font-family: var(--mbe-font) !important;
+    color: var(--mbe-dark) !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+.mbe-strat-fields .form-field input.short,
+.mbe-strat-fields p.form-field input.short {
+    width: 100px !important;
+    min-width: 90px !important;
+}
+
+.mbe-strat-fields .form-field select {
+    min-width: 160px !important;
+    width: auto !important;
+}
+
+.mbe-strat-fields .form-field input.regular-text,
+.mbe-strat-fields p.form-field input.regular-text {
+    min-width: 200px !important;
+    width: 230px !important;
+}
+
+.mbe-strat-fields .form-field .description,
+.mbe-strat-fields p.form-field .description {
+    font-size: 11px !important;
+    color: var(--mbe-gray-light) !important;
+    font-style: italic;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* form-field DANS les blocs de paramètre stratégie */
+.mbe-strategy-param-block .form-field,
+.mbe-strategy-param-block p.form-field,
+.mbe-strategy-options .form-field,
+.mbe-strategy-options p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important; /* Force alignement à gauche */
+    gap: 8px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e8eaed !important;
+    float: none !important;
+    clear: none !important;
+    flex-wrap: nowrap !important; /* S'assure que ça reste sur 1 ligne */
+}
+
+.mbe-strategy-param-block .form-field:last-child,
+.mbe-strategy-param-block p.form-field:last-child,
+.mbe-strategy-options .form-field:last-child,
+.mbe-strategy-options p.form-field:last-child {
+    border-bottom: none !important;
+}
+
+/* Label dans paramètre stratégie */
+.mbe-strategy-param-block .form-field label,
+.mbe-strategy-param-block p.form-field label,
+.mbe-strategy-options .form-field label,
+.mbe-strategy-options p.form-field label {
+    float: none !important;
+    width: 50% !important; /* Prend la moitié au lieu d'une largeur fixe max */
+    min-width: 0 !important;
+    max-width: none !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: var(--mbe-dark-2) !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    text-align: left !important; /* Force le texte à DEBUTER à gauche */
+}
+
+/* Inputs dans paramètre stratégie */
+.mbe-strategy-param-block .form-field input[type="number"],
+.mbe-strategy-param-block .form-field input[type="text"],
+.mbe-strategy-param-block .form-field select,
+.mbe-strategy-param-block p.form-field input[type="number"],
+.mbe-strategy-param-block p.form-field input[type="text"],
+.mbe-strategy-param-block p.form-field select,
+.mbe-strategy-options .form-field input[type="number"],
+.mbe-strategy-options .form-field input[type="text"],
+.mbe-strategy-options .form-field select,
+.mbe-strategy-options p.form-field input[type="number"],
+.mbe-strategy-options p.form-field input[type="text"],
+.mbe-strategy-options p.form-field select {
+    height: auto !important;
+    padding: 7px 10px !important;
+    border: 1px solid var(--mbe-border) !important; /* Bordure plus fine pour gagner place */
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    font-family: var(--mbe-font) !important;
+    color: var(--mbe-dark) !important;
+    width: 50% !important; /* Prend le reste de la place */
+    min-width: 0 !important; /* Ne dépasse plus jamais */
+    float: none !important;
+    box-sizing: border-box !important;
+}
+
+.mbe-strategy-options .form-field input.short,
+.mbe-strategy-options p.form-field input.short,
+.mbe-strategy-param-block .form-field input.short,
+.mbe-strategy-param-block p.form-field input.short {
+    width: 100% !important;
+}
+
+.mbe-strategy-options .form-field select,
+.mbe-strategy-param-block .form-field select {
+    width: 100% !important;
+    text-overflow: ellipsis; /* Coupe proprement avec les '...' */
+}
+
+.mbe-strategy-options .form-field input.regular-text,
+.mbe-strategy-param-block .form-field input.regular-text {
+    width: 100% !important;
+}
+
+/* Description / note */
+.mbe-strategy-param-block .form-field .description,
+.mbe-strategy-options .form-field .description {
+    font-size: 10.5px !important;
+    color: var(--mbe-gray-light) !important;
+    font-style: italic;
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+    width: 100%;
+}
+
+/* ================================
+   PALIERS ET VARIANTES (listes)
+================================ */
+.mbe-tiers-container,
+.mbe-variants-container {
+    padding: 10px 14px;
+}
+
+.mbe-tiers-container > h4,
+.mbe-variants-container > h4 {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: var(--mbe-gray) !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+}
+
+.mbe-tier-row,
+.mbe-variant-row {
+    display: flex !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+    align-items: center !important;
+}
+
+.mbe-tier-row input,
+.mbe-variant-row input {
+    padding: 6px 9px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    font-family: var(--mbe-font) !important;
+    height: auto !important;
+    width: auto !important;
+}
+
+.mbe-tier-row input[type="number"]:first-of-type { flex: 1; min-width: 0; }
+.mbe-tier-row input[type="number"]:last-of-type  { width: 100px !important; flex-shrink: 0; }
+
+.mbe-variant-row input[type="text"]   { flex: 1; min-width: 0; }
+.mbe-variant-row input[type="number"] { width: 100px !important; flex-shrink: 0; }
+
+.mbe-add-tier,
+.mbe-add-variant {
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    padding: 5px 12px !important;
+    border-radius: var(--mbe-radius-sm) !important;
+}
+
+/* ================================
+   SECTION REPAS – form-fields personnes
+================================ */
+
+/* Neutralise options_group WC dans la section repas */
+.mbe-section .options_group {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.mbe-section .options_group .form-field,
+.mbe-section .options_group p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 11px 18px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #f0f1f3 !important;
+    float: none !important;
+    clear: none !important;
+}
+
+.mbe-section .options_group .form-field:last-child,
+.mbe-section .options_group p.form-field:last-child {
+    border-bottom: none !important;
+}
+
+.mbe-section .options_group .form-field label,
+.mbe-section .options_group p.form-field label {
+    float: none !important;
+    width: auto !important;
+    min-width: 220px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--mbe-dark-2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.mbe-section .options_group .form-field input.short,
+.mbe-section .options_group p.form-field input.short {
+    width: 90px !important;
+    padding: 7px 10px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    height: auto !important;
+    float: none !important;
+}
+
+/* ================================
+   TABLEAU INGRÉDIENTS
+================================ */
+.mbe-ingredients-section {
+    padding: 16px 18px 20px;
+    border-top: 1px solid var(--mbe-border);
+}
+
+.mbe-ingredients-section > h4 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: var(--mbe-gray) !important;
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+}
+
+.mbe-ingredients-section > .description {
+    font-size: 12px;
+    color: var(--mbe-gray-light);
+    margin: 0 0 12px;
+}
+
+/* Table */
+.mbe-ingredients-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    border-radius: var(--mbe-radius) !important;
+    overflow: hidden;
+    box-shadow: var(--mbe-shadow) !important;
+    margin-bottom: 14px !important;
+    table-layout: fixed !important;
+    background: #fff;
+}
+
+/* =============================================
+   THEAD : FOND CLAIR + TEXTE FONCÉ FORCÉ
+   (surcharge totale, !important partout)
+============================================= */
+.mbe-ingredients-table thead,
+.mbe-ingredients-table thead tr,
+table.mbe-ingredients-table thead,
+table.mbe-ingredients-table thead tr {
+    background: var(--mbe-primary-light) !important;
+    background-color: var(--mbe-primary-light) !important;
+}
+
+.mbe-ingredients-table thead th,
+.mbe-ingredients-table thead tr th,
+table.mbe-ingredients-table thead th,
+table.mbe-ingredients-table thead tr th,
+#mbe_ingredients_table thead th,
+#mbe_ingredients_table thead tr th,
+#woocommerce-product-data table.mbe-ingredients-table thead th {
+    background: var(--mbe-primary-light) !important;
+    background-color: var(--mbe-primary-light) !important;
+    color: var(--mbe-dark) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    padding: 12px 14px !important;
+    border: none !important;
+    border-bottom: 2px solid var(--mbe-primary) !important;
+    border-right: 1px solid rgba(0,0,0,.05) !important;
+    text-align: left !important;
+    line-height: 1.3 !important;
+    vertical-align: middle !important;
+}
+
+.mbe-ingredients-table thead th:last-child,
+#mbe_ingredients_table thead th:last-child,
+#woocommerce-product-data table.mbe-ingredients-table thead th:last-child {
+    border-right: none !important;
+}
+
+/* Largeurs colonnes */
+.mbe-ingredients-table th:nth-child(1),
+.mbe-ingredients-table td:nth-child(1) { width: 25%; }
+
+.mbe-ingredients-table th:nth-child(2),
+.mbe-ingredients-table td:nth-child(2) { width: 11%; text-align: center; }
+
+.mbe-ingredients-table th:nth-child(3),
+.mbe-ingredients-table td:nth-child(3) { width: 10%; text-align: center; }
+
+.mbe-ingredients-table th:nth-child(4),
+.mbe-ingredients-table td:nth-child(4) { width: 49%; }
+
+.mbe-ingredients-table th:nth-child(5),
+.mbe-ingredients-table td:nth-child(5) { width: 5%; text-align: center; }
+
+/* ---- Corps du tableau ---- */
+.mbe-ingredients-table tbody tr {
+    background: #fff !important;
+    transition: background .12s;
+}
+
+.mbe-ingredients-table tbody tr:nth-child(even) {
+    background: #fafbfc !important;
+}
+
+.mbe-ingredients-table tbody tr:hover {
+    background: var(--mbe-primary-light) !important;
+}
+
+.mbe-ingredients-table td {
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--mbe-border) !important;
+    border-right: none !important;
+    border-left: none !important;
+    border-top: none !important;
+    vertical-align: top !important;
+    font-size: 13px;
+    color: var(--mbe-dark);
+}
+
+.mbe-ingredients-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Cellule produit */
+.mbe-ingredient-display {
+    display: block;
+    font-weight: 600;
+    color: var(--mbe-dark);
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.mbe-pick-product {
+    display: inline-block;
+    color: var(--mbe-primary-dark);
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Cellule quantité */
+.mbe-ingredients-table td:nth-child(2) {
+    vertical-align: middle !important;
+}
+
+.mbe-ingredients-table td:nth-child(2) input[type="number"] {
+    width: 76px !important;
+    padding: 6px 8px !important;
+    text-align: center;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    display: block;
+    margin: 0 auto;
+    height: auto !important;
+}
+
+/* Cellule obligatoire */
+.mbe-ingredients-table td:nth-child(3) {
+    vertical-align: middle !important;
+}
+
+.mbe-ingredients-table td:nth-child(3) input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 auto !important;
+    display: block;
+    cursor: pointer;
+    accent-color: var(--mbe-primary);
+    float: none !important;
+}
+
+/* Cellule supprimer */
+.mbe-ingredients-table td:nth-child(5) {
+    vertical-align: middle !important;
+}
+
+/* ================================
+   STRATÉGIES DANS LE TABLEAU REPAS
+   (colonne "Stratégies de Tarification")
+================================ */
+.mbe-ingredient-strategies-td {
+    vertical-align: top !important;
+    padding: 10px 12px !important;
+}
+
+/* Conteneur global toggles */
+.mbe-ingredient-strats-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-sm);
+    overflow: visible; /* Modified to allow dropdowns/shadows if needed */
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+/* Conteneur individuel par stratégie (toggle + params) */
+.mbe-strategy-item-container {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.mbe-strategy-item-container:last-child {
+    border-bottom: none;
+}
+
+
+/* Chaque toggle row */
+.mbe-ing-strat-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8eaed;
+    background: #fff;
+    transition: background .1s;
+    min-height: 38px;
+    box-sizing: border-box;
+}
+
+.mbe-ing-strat-toggle-row:last-child {
+    border-bottom: none;
+}
+
+.mbe-ing-strat-toggle-row:hover {
+    background: #f8f9fb;
+}
+
+.mbe-ing-strat-toggle-row input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    accent-color: var(--mbe-primary);
+    cursor: pointer;
+    float: none !important;
+}
+
+.mbe-ing-strat-label {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--mbe-dark-2) !important;
+    line-height: 1.5 !important;
+    cursor: pointer;
+    flex: 1 1 auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+/* Blocs paramètres pour chaque stratégie dans ligne ingrédient */
+.mbe-ingredient-strategies-params {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mbe-ing-strat-param-block {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-sm);
+    overflow: hidden;
+}
+
+/* form-field À L'INTÉRIEUR d'un bloc paramètre d'ingrédient */
+.mbe-ing-strat-param-block .form-field,
+.mbe-ing-strat-param-block p.form-field {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e8eaed !important;
+    float: none !important;
+    clear: none !important;
+    flex-wrap: nowrap !important;
+}
+
+.mbe-ing-strat-param-block .form-field:last-child,
+.mbe-ing-strat-param-block p.form-field:last-child {
+    border-bottom: none !important;
+}
+
+.mbe-ing-strat-param-block .form-field label,
+.mbe-ing-strat-param-block p.form-field label {
+    float: none !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: var(--mbe-gray) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    text-align: left !important;
+}
+
+.mbe-ing-strat-param-block .form-field input[type="number"],
+.mbe-ing-strat-param-block .form-field input[type="text"],
+.mbe-ing-strat-param-block .form-field select,
+.mbe-ing-strat-param-block p.form-field input[type="number"],
+.mbe-ing-strat-param-block p.form-field input[type="text"],
+.mbe-ing-strat-param-block p.form-field select {
+    height: auto !important;
+    padding: 5px 8px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 12px !important;
+    font-family: var(--mbe-font) !important;
+    color: var(--mbe-dark) !important;
+    width: auto !important;
+    min-width: 80px !important;
+    float: none !important;
+}
+
+.mbe-ing-strat-param-block input.short {
+    width: 80px !important;
+    min-width: 80px !important;
+}
+
+.mbe-ing-strat-param-block select {
+    min-width: 130px !important;
+}
+
+.mbe-ing-strat-param-block input.regular-text {
+    width: 150px !important;
+    min-width: 130px !important;
+}
+
+/* Paliers & variantes à l'intérieur d'un param bloc ingrédient */
+.mbe-ing-strat-param-block .mbe-tiers-container,
+.mbe-ing-strat-param-block .mbe-variants-container {
+    padding: 8px 12px;
+}
+
+.mbe-ing-strat-param-block .mbe-tier-row,
+.mbe-ing-strat-param-block .mbe-variant-row {
+    margin-bottom: 6px !important;
+    gap: 6px !important;
+}
+
+.mbe-ing-strat-param-block .mbe-tier-row input,
+.mbe-ing-strat-param-block .mbe-variant-row input {
+    padding: 5px 7px !important;
+    font-size: 12px !important;
+}
+
+.mbe-ing-strat-param-block .mbe-description-label {
+    font-size: 11px;
+    color: var(--mbe-gray-light);
+    font-style: italic;
+}
+
+/* ================================
+   BOUTONS D'ACTION
+================================ */
+.mbe-btn-add {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--mbe-primary), var(--mbe-primary-dark)) !important;
+    color: #1a1a1a !important;
+    border: none !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    font-family: var(--mbe-font) !important;
+}
+
+.mbe-btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(245,158,11,.4) !important;
+    color: #1a1a1a !important;
+}
+
+.mbe-remove-ingredient {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 28px !important;
+    height: 28px !important;
+    background: var(--mbe-danger) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    text-shadow: none !important;
+}
+
+.mbe-remove-ingredient:hover {
+    opacity: .85;
+    transform: scale(1.1);
+    color: #fff !important;
+}
+
+/* ================================
+   PAGE DE RÉGLAGES
+================================ */
+.mbe-settings-wrap {
+    font-family: var(--mbe-font);
+    max-width: 1180px;
+    padding-top: 10px;
+}
+
+.mbe-settings-header {
+    background: linear-gradient(135deg, #1a2332, #2d3f56);
+    color: #fff;
+    border-radius: var(--mbe-radius-lg);
+    padding: 26px 32px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 3px solid var(--mbe-primary);
+    box-shadow: var(--mbe-shadow-md);
+}
+
+.mbe-settings-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mbe-settings-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+}
+
+.mbe-version {
+    background: var(--mbe-primary);
+    color: #1a1a1a;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+.mbe-settings-header p {
+    margin: 0;
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+}
+
+/* Badge Donad header */
+.mbe-donad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 40px;
+    padding: 8px 18px 8px 8px;
+    flex-shrink: 0;
+}
+
+.mbe-donad-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--mbe-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mbe-donad-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mbe-donad-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.mbe-donad-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,.5);
+    line-height: 1;
+}
+
+/* Grille réglages */
+.mbe-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.mbe-settings-main {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-lg);
+    padding: 26px 28px;
+    box-shadow: var(--mbe-shadow);
+}
+
+.mbe-settings-main h2 {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--mbe-dark);
+    border-bottom: 2px solid var(--mbe-primary);
+    padding-bottom: 8px;
+    margin: 0 0 16px;
+}
+
+.mbe-settings-main .form-table th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mbe-dark-2);
+    padding: 14px 16px 14px 0;
+    white-space: nowrap;
+    width: 220px;
+}
+
+.mbe-settings-main .form-table td {
+    padding: 10px 0;
+    vertical-align: middle;
+}
+
+.mbe-settings-main input[type="text"],
+.mbe-settings-main input[type="number"],
+.mbe-settings-main select {
+    border-radius: var(--mbe-radius-sm) !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    padding: 7px 10px !important;
+    font-size: 13px !important;
+}
+
+.mbe-settings-main input[type="text"]:focus,
+.mbe-settings-main input[type="number"]:focus,
+.mbe-settings-main select:focus {
+    border-color: var(--mbe-primary) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(245,158,11,.15) !important;
+}
+
+.mbe-color-preview {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-left: 8px;
+    border: 2px solid rgba(0,0,0,.08);
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    transition: transform .15s;
+}
+
+.mbe-color-preview:hover { transform: scale(1.15); }
+
+.mbe-settings-main .submit {
+    padding-top: 12px;
+    border-top: 1px solid var(--mbe-border);
+    margin-top: 10px;
+}
+
+.mbe-settings-main .submit input[type="submit"] {
+    background: linear-gradient(135deg, var(--mbe-primary), var(--mbe-primary-dark)) !important;
+    color: #1a1a1a !important;
+    border: none !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    padding: 10px 26px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(245,158,11,.35) !important;
+    transition: transform .15s, box-shadow .15s !important;
+    cursor: pointer;
+    text-shadow: none !important;
+}
+
+.mbe-settings-main .submit input[type="submit"]:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(245,158,11,.5) !important;
+}
+
+/* Sidebar */
+.mbe-settings-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mbe-info-card {
+    background: #fff;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-lg);
+    padding: 20px;
+    box-shadow: var(--mbe-shadow);
+}
+
+.mbe-info-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mbe-dark);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mbe-info-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mbe-info-card li {
+    font-size: 12.5px;
+    color: var(--mbe-gray);
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mbe-info-card li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.mbe-info-card li strong {
+    color: var(--mbe-dark);
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Devise */
+.mbe-currency-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--mbe-light);
+    border-radius: var(--mbe-radius-sm);
+    padding: 12px 14px;
+    border: 1px solid var(--mbe-border);
+    margin: 10px 0;
+}
+
+.mbe-currency-symbol {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--mbe-primary);
+    line-height: 1;
+}
+
+.mbe-currency-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mbe-dark);
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.mbe-currency-note {
+    font-size: 11px;
+    color: var(--mbe-gray-light);
+}
+
+/* Donad sidebar card */
+.mbe-donad-sidebar-card {
+    background: linear-gradient(135deg, #1a2332, #2d3f56) !important;
+    border: none !important;
+    color: #fff;
+}
+
+.mbe-donad-sidebar-card .mbe-donad-logo {
+    width: 48px;
+    height: 48px;
+    background: var(--mbe-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.mbe-donad-sidebar-card h3 {
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px !important;
+}
+
+.mbe-donad-sidebar-card .mbe-donad-sub-title {
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    margin: 0 0 12px;
+}
+
+.mbe-donad-sidebar-card .mbe-donad-divider {
+    height: 1px;
+    background: rgba(255,255,255,.1);
+    margin: 12px 0;
+}
+
+.mbe-donad-sidebar-card .mbe-donad-info-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,.65);
+    margin-bottom: 6px;
+}
+
+.mbe-donad-sidebar-card .mbe-donad-info-line:last-child { margin-bottom: 0; }
+.mbe-donad-sidebar-card .mbe-donad-info-line strong { color: #fff; }
+
+/* ================================
+   POPUP DE RECHERCHE PRODUIT
+================================ */
+.mbe-product-picker-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: var(--mbe-radius-lg);
+    padding: 22px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    z-index: 99999;
+    width: 420px;
+    font-family: var(--mbe-font);
+}
+
+.mbe-product-picker-popup h4 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mbe-dark);
+}
+
+.mbe-product-picker-popup .mbe-search-input {
+    width: 100% !important;
+    padding: 9px 12px !important;
+    border: 1.5px solid var(--mbe-border) !important;
+    border-radius: var(--mbe-radius-sm) !important;
+    font-size: 13px !important;
+    outline: none !important;
+    margin-bottom: 10px !important;
+    font-family: var(--mbe-font) !important;
+    transition: border-color .15s;
+    box-sizing: border-box !important;
+}
+
+.mbe-product-picker-popup .mbe-search-input:focus {
+    border-color: var(--mbe-primary) !important;
+    box-shadow: 0 0 0 3px rgba(245,158,11,.15) !important;
+}
+
+.mbe-product-picker-popup .mbe-search-results {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--mbe-border);
+    border-radius: var(--mbe-radius-sm);
+}
+
+.mbe-result-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background .1s;
+}
+
+.mbe-result-item:last-child { border-bottom: none; }
+.mbe-result-item:hover { background: var(--mbe-primary-light); }
+
+.mbe-result-item strong {
+    display: block;
+    color: var(--mbe-dark);
+    font-weight: 600;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+.mbe-result-item small {
+    color: var(--mbe-gray-light);
+    font-size: 11.5px;
+}
+
+.mbe-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 99998;
+    backdrop-filter: blur(2px);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 1100px) {
+    .mbe-settings-grid { grid-template-columns: 1fr; }
+    .mbe-settings-sidebar { flex-direction: row; flex-wrap: wrap; }
+    .mbe-info-card { flex: 1; min-width: 220px; }
+    .mbe-settings-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+    .mbe-ingredients-table { display: block; overflow-x: auto; }
+    .mbe-settings-header { padding: 20px; }
+    .mbe-product-picker-popup { width: calc(100vw - 40px); max-width: 420px; }
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes mbeBasketSway {
+    0% { transform: scale(1) rotate(0deg); }
+    15% { transform: scale(1.15) rotate(-10deg); }
+    30% { transform: scale(1.15) rotate(10deg); }
+    45% { transform: scale(1.15) rotate(-5deg); }
+    60% { transform: scale(1.15) rotate(5deg); }
+    75% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(245,158,11,0.5)); }
+    100% { transform: scale(1) rotate(0deg); filter: none; }
+}
+
+.mbe-header-anim-icon {
+    font-size: 26px;
+    display: inline-block;
+    transform-origin: bottom center;
+    animation: mbeBasketSway 4s ease-in-out infinite;
+    line-height: 1;
+}
+
+.mbe-header-anim-icon-large {
+    font-size: 38px;
+    display: inline-block;
+    transform-origin: bottom center;
+    animation: mbeBasketSway 4s ease-in-out infinite;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
