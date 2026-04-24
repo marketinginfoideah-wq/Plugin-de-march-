@@ -555,8 +555,51 @@
 }
 
 /* ================================================================
-   TEMPLATES & DESIGNS (NOUVEAUTÉ V1.1.7)
+   TEMPLATES & DESIGNS (VERSION 1.2.0 - STRUCTURAL UPDATES)
 ================================================================ */
+
+/* STRUCTURE : GRILLE 2 COLONNES (MODERN GLASS) */
+.mbe-template-modern-glass .mbe-ingredients-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.mbe-template-modern-glass .mbe-ingredient-item {
+    margin-bottom: 0 !important;
+}
+
+/* STRUCTURE : SIDEBAR (PREMIUM DARK & SIDEBAR CARDS) */
+@media (min-width: 769px) {
+    .mbe-template-premium-dark,
+    .mbe-template-sidebar-cards {
+        display: grid !important;
+        grid-template-columns: 320px 1fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .mbe-template-premium-dark .mbe-market-card,
+    .mbe-template-premium-dark .mbe-meal-persons,
+    .mbe-template-sidebar-cards .mbe-market-card,
+    .mbe-template-sidebar-cards .mbe-meal-persons {
+        grid-column: 1;
+        position: sticky;
+        top: 20px;
+    }
+
+    .mbe-template-premium-dark .mbe-ingredients-section,
+    .mbe-template-sidebar-cards .mbe-ingredients-section {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+    .mbe-template-premium-dark .mbe-meal-total,
+    .mbe-template-sidebar-cards .mbe-meal-total {
+        grid-column: 1;
+        margin-top: 20px;
+    }
+}
 
 /* TEMPLATE 2 : MODERN GLASS */
 .mbe-template-modern-glass .mbe-market-card,

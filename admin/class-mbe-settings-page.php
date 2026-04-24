@@ -99,32 +99,32 @@ class MBE_Settings_Page {
         return array(
             'classic' => array(
                 'label'       => __( 'Classic Standard', 'market-behavior-engine' ),
-                'description' => __( 'Design actuel, propre et efficace.', 'market-behavior-engine' ),
+                'description' => __( 'Disposition verticale classique, idéale pour tout type de produit.', 'market-behavior-engine' ),
                 'premium'     => false,
             ),
             'modern-glass' => array(
-                'label'       => __( 'Modern Glass', 'market-behavior-engine' ),
-                'description' => __( 'Design transparent avec effet de flou.', 'market-behavior-engine' ),
+                'label'       => __( 'Modern Grid (Glass)', 'market-behavior-engine' ),
+                'description' => __( 'Affichage en grille sur 2 colonnes avec effet de transparence.', 'market-behavior-engine' ),
                 'premium'     => false,
             ),
             'minimalist' => array(
-                'label'       => __( 'Minimalist', 'market-behavior-engine' ),
-                'description' => __( 'Focus sur le contenu, sans bordures inutiles.', 'market-behavior-engine' ),
+                'label'       => __( 'Minimalist List', 'market-behavior-engine' ),
+                'description' => __( 'Focus sur le texte, idéal pour les menus épurés.', 'market-behavior-engine' ),
                 'premium'     => false,
             ),
             'premium-dark' => array(
-                'label'       => __( 'Gold & Dark (Premium)', 'market-behavior-engine' ),
-                'description' => __( 'Design luxueux pour ambiances sombres.', 'market-behavior-engine' ),
+                'label'       => __( 'Gold & Sidebar (Premium)', 'market-behavior-engine' ),
+                'description' => __( 'Structure en 2 colonnes (Paramètres à gauche, Ingrédients à droite).', 'market-behavior-engine' ),
                 'premium'     => true,
             ),
             'neumorphic' => array(
-                'label'       => __( 'Neumorphism (Premium)', 'market-behavior-engine' ),
-                'description' => __( 'Effet de reliefs et d\'ombres douces.', 'market-behavior-engine' ),
+                'label'       => __( 'Neumorphic Cards (Premium)', 'market-behavior-engine' ),
+                'description' => __( 'Cartes flottantes avec ombres douces et reliefs.', 'market-behavior-engine' ),
                 'premium'     => true,
             ),
             'sidebar-cards' => array(
-                'label'       => __( 'Sidebar Cards (Premium)', 'market-behavior-engine' ),
-                'description' => __( 'Mise en page latérale optimisée.', 'market-behavior-engine' ),
+                'label'       => __( 'Full Dashboard (Premium)', 'market-behavior-engine' ),
+                'description' => __( 'Mise en page type application/SaaS complète.', 'market-behavior-engine' ),
                 'premium'     => true,
             ),
         );

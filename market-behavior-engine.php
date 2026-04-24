@@ -3,7 +3,7 @@
  * Plugin Name:       Market Behavior Engine
  * Plugin URI:        https://marchedantokapa.com
  * Description:       Simule le comportement d'achat au marché africain dans WooCommerce : prix flexible, composition de repas par ingrédients, ajustement par nombre de personnes.
- * Version:           1.1.7
+ * Version:           1.2.0
  * Author:            Donald Lucide (IDEAH COMMUNICATION)
  * Author URI:        https://marchedantokapa.com
  * License:           GPL-2.0+
@@ -31,7 +31,7 @@ add_action( 'before_woocommerce_init', function() {
 } );
 
 // Constantes du plugin
-define( 'MBE_VERSION', '1.1.7' );
+define( 'MBE_VERSION', '1.2.0' );
 define( 'MBE_PLUGIN_FILE', __FILE__ );
 define( 'MBE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MBE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
